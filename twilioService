@@ -1,0 +1,19 @@
+from twilio.rest import Client
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Get credentials from environment variables
+account_sid = os.getenv("TWILIO_ACCOUNT_SID")
+auth_token = os.getenv("TWILIO_AUTH_TOKEN")
+
+client = Client(account_sid, auth_token)
+
+call = client.calls.create(
+    to="+917057511184",         # recipient phone number
+    from_="+13522688904",       # your Twilio number
+    twiml='<Response><Play>https://file-examples.com/storage/fef6248bef689f7bb9c274f/2017/11/file_example_MP3_700KB.mp3</Play></Response>'
+)
+
+print("Call initiated. SID:", call.sid)
