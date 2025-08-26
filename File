@@ -1,0 +1,43 @@
+import os
+import requests
+from dotenv import load_dotenv
+from elevenlabs.client import ElevenLabs
+from elevenlabs import play
+#from ffmpeg import ffplay
+
+# Load .env file
+load_dotenv()
+
+# Keys from .env
+XI_API_KEY = "sk_ec592bf678b5cd2674a697a81dbfc3462ecc9e1c72e42815"
+
+def generate_audio():
+    elevenlabs = ElevenLabs(
+        api_key=XI_API_KEY,
+    )
+    # voices = elevenlabs.voices.search(include_total_count=True)
+    # print("VOICES: ",voices)
+    audio = elevenlabs.text_to_speech.convert(
+        text="The first move is what sets everything in motion.",
+        voice_id="21m00Tcm4TlvDq8ikWAM",
+        model_id="eleven_multilingual_v2",
+        # output_format="mp3_44100_128",
+    )
+
+    # Save audio locally
+    # ...existing code...
+    # Save audio locally
+    with open("/tmp/greeting.mp3", "wb") as f:
+        for chunk in audio:
+            if chunk:
+                f.write(chunk)
+
+    return {"message": "Audio generated", "file": "/tmp/greeting.mp3"}
+
+if __name__ == "__main__":
+    result = generate_audio()
+    print("Audio saved at:", result["file"])
+
+    # Play the audio
+    #play(open(result["file"], "rb").read())
+# ...existing code...
